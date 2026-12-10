@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141615">
+  <meta name="description" content="Oliver Benjamin Bendtsen. Se mine spilprojekter i Unity og Roblox Studio og mit arbejde fra Multimediedesign Online på Zealand.">
+  <title>Oliver Benjamin Bendtsen · Design, kode og spil</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="forside">
+  <a class="skip-link" href="#indhold">Gå til indhold</a>
+  <div class="frame">
+    <header class="mast mast--home">
+      <div class="mast-inner">
+        <a class="wordmark" href="#forside" aria-label="Oliver Benjamin Bendtsen, forside">obb<span>.</span></a>
+        <nav aria-label="Hovedmenu">
+          <a href="#om">Om mig</a>
+          <a href="#studieprojekter">Semester</a>
+          <a href="#spilprojekter">Hobby</a>
+          <a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="home" id="indhold" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-background" aria-hidden="true">
+          <video data-hero-video muted loop playsinline preload="none" width="1920" height="1080" poster="assets/oliver-showreel-hd-poster.webp">
+            <source src="assets/oliver-showreel-mobile.mp4" type="video/mp4" media="(max-width: 590px)">
+            <source src="assets/oliver-showreel-hd.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="hero-intro wrap">
+          <p class="eyebrow">Multimediedesign &amp; spiludvikling</p>
+          <h1 id="hero-title">Hej, jeg er <em>Oliver.</em></h1>
+          <p class="hero-lead">Jeg læser multimediedesign på Zealand og laver spil i Unity og Roblox Studio. Her kan du se, hvad jeg bygger, og lære mig at kende.</p>
+          <nav class="hero-actions" aria-label="Udforsk mine projekter">
+            <a class="button button-gold" href="#studieprojekter">Semester <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#spilprojekter">Hobby <span aria-hidden="true">↓</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="about-panel" id="om" aria-labelledby="about-title" tabindex="-1">
+        <div class="wrap about-grid">
+          <div data-reveal>
+            <p class="eyebrow">Om mig</p>
+            <h2 class="section-title" id="about-title">Hvad får os til at <em>leve os ind i det?</em></h2>
+          </div>
+          <div class="about-copy" data-reveal>
+            <p>Mit fulde navn er Oliver Benjamin Bendtsen. Jeg interesserer mig for, hvordan man skaber oplevelser, der fanger mennesker. Når jeg designer et spil eller en hjemmeside, tænker jeg over, hvad der giver folk lyst til at udforske videre.</p>
+            <p>Min far er spiludvikler, og jeg har hentet meget af min inspiration og kreative retning hos ham. Jeg arbejder i Unity og er for nylig begyndt at kode i Roblox Studio. Her er jeg nysgerrig på, hvad der sker, når en idé bliver til noget, andre faktisk kan spille.</p>
+            <p class="about-placement">Jeg søger praktik, hvor jeg kan arbejde med brugerflader, design og kode.</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="projekter" tabindex="-1">
+        <section class="work-section wrap" id="studieprojekter" aria-labelledby="study-title" tabindex="-1">
+          <header class="section-heading" data-reveal>
+            <div><p class="eyebrow">Multimediedesign Online · Zealand</p><h2 class="section-title" id="study-title">Semester<em>.</em></h2></div>
+            <p>Fire projekter fra 1. semester, hvor jeg arbejdede med prototyper, frontend, tilgængelighed og video.</p>
+          </header>
+          <div class="project-grid">
+            <a class="project-card" href="projekter/flowmate.html" aria-labelledby="flowmate-name" data-reveal>
+              <div class="project-media media-flowmate"><img src="assets/flowmate-forside.png" alt="FlowMate-prototype med knap til at starte et mål" width="1440" height="900" loading="lazy" decoding="async"></div>
+              <div class="project-details"><p class="project-type">Tema 1 · Figma og interaktionsdesign</p><div class="project-title"><h3 id="flowmate-name">FlowMate</h3><span aria-hidden="true">↗</span></div><p>Jeg gjorde det lettere at gå fra et stort mål til en kort session, man kan starte med det samme.</p></div>
+            </a>
+            <a class="project-card" href="projekter/spawn.html" aria-labelledby="spawn-name" data-reveal>
+              <div class="project-media media-spawn"><img src="assets/spawn-website-result.jpg" alt="Forsiden på den kodede SPAWN-webguide" width="1280" height="1085" loading="lazy" decoding="async"></div>
+              <div class="project-details"><p class="project-type">Tema 2 · Webdesign og frontend</p><div class="project-title"><h3 id="spawn-name">SPAWN</h3><span aria-hidden="true">↗</span></div><p>Jeg gik fra en Figma-prototype til en responsiv webguide, der hjælper nye gamere med at vælge spil.</p></div>
+            </a>
+            <a class="project-card" href="projekter/se-roedt.html" aria-labelledby="seroedt-name" data-reveal>
+              <div class="project-media media-seroedt"><img src="assets/se-roedt-forside.jpg" alt="Forsiden på filmfestivalens hjemmeside med et stort illustreret øje" width="1425" height="990" loading="lazy" decoding="async"></div>
+              <div class="project-details"><p class="project-type">Tema 3 · UX og tilgængelighed</p><div class="project-title"><h3 id="seroedt-name">SE RØDT</h3><span aria-hidden="true">↗</span></div><p>I et gruppeprojekt arbejdede vi med at gøre filmprogram og billetvalg læsbart for brugere med protanopi.</p></div>
+            </a>
+            <a class="project-card" href="projekter/plads-til-leg-og-ro.html" aria-labelledby="leg-ro-name" data-reveal>
+              <div class="project-media media-film"><img src="assets/leg-ro-klatre.jpg" alt="Min kat klatrer på et kradsetræ" width="360" height="640" loading="lazy" decoding="async"><img src="assets/leg-ro-poster.jpg" alt="Katten hviler på toppen af træet" width="360" height="640" loading="lazy" decoding="async"></div>
+              <div class="project-details"><p class="project-type">Tema 4 · Video og SoMe</p><div class="project-title"><h3 id="leg-ro-name">Plads til leg og ro</h3><span aria-hidden="true">↗</span></div><p>Jeg filmede min kat og klippede en kort produktfortælling beregnet til mobil.</p></div>
+            </a>
+          </div>
+          <div class="study-learning" data-reveal>
+            <h3>Det har jeg lært</h3>
+            <dl>
+              <div><dt>Figma og brugerflows</dt><dd>Fra målgruppe og persona til en klikbar prototype.</dd></div>
+              <div><dt>Frontend og tilgængelighed</dt><dd>Responsivt layout, JavaScript, Git og test af kontrast, tastatur og navigation.</dd></div>
+              <div><dt>Visuel fortælling</dt><dd>Komposition, klipperytme og tekst, der fungerer på mobil.</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="hobby-panel" id="spilprojekter" aria-labelledby="hobby-title" tabindex="-1">
+          <div class="wrap work-section">
+            <header class="section-heading" data-reveal>
+              <div><p class="eyebrow">Roblox Studio</p><h2 class="section-title" id="hobby-title">Hobby<em>.</em></h2></div>
+              <p>Her bruger jeg fritiden på spildesign, prototyper og små forsøg, der ændrer måden, et spil føles på.</p>
+            </header>
+            <div class="project-grid">
+              <a class="project-card" href="projekter/rune-rivals.html" aria-labelledby="rune-name" data-reveal>
+                <div class="project-media media-rune"><img src="assets/rune-rivals-ice-patch.jpg" alt="En bordtenniskamp i Rune Rivals med et blåt isfelt" width="1920" height="857" loading="lazy" decoding="async"></div>
+                <div class="project-details"><p class="project-type">Roblox Studio · Spilprogrammering</p><div class="project-title"><h3 id="rune-name">Rune Rivals</h3><span aria-hidden="true">↗</span></div><p>Jeg afprøvede, hvordan et isfelt på bordet gør en evne tydelig midt i en kamp.</p></div>
+              </a>
+              <a class="project-card" href="projekter/rostatus.html" aria-labelledby="rostatus-name" data-reveal>
+                <div class="project-media media-rostatus"><img src="assets/rostatus-home.jpg" alt="ROSTATUS-betaens sociale feed i Roblox Studio" width="1273" height="912" loading="lazy" decoding="async"></div>
+                <div class="project-details"><p class="project-type">Roblox Studio · UI og spiltest</p><div class="project-title"><h3 id="rostatus-name">ROSTATUS</h3><span aria-hidden="true">↗</span></div><p>Jeg satte retningen for feedet og testede reaktioner og gemt fremgang i betaen.</p></div>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="contact-panel" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
+        <div class="wrap contact-grid">
+          <div data-reveal><p class="eyebrow">Kontakt</p><h2 class="section-title" id="contact-title">Lad os <em>tale sammen.</em></h2><p class="contact-lead">Har du en praktikplads eller lyst til at høre mere om et af mine projekter? Så skriv eller ring endelig.</p></div>
+          <div class="contact-details" data-reveal>
+            <h3>Oliver Benjamin Bendtsen</h3>
+            <a class="contact-row" href="mailto:oliverbbdk@gmail.com"><span>E-mail</span><strong>oliverbbdk@gmail.com</strong><span aria-hidden="true">↗</span></a>
+            <a class="contact-row" href="tel:+4560660873"><span>Telefon</span><strong>+45 60 66 08 73</strong><span aria-hidden="true">↗</span></a>
+            <div class="contact-actions">
+              <a class="button button-dark-outline" href="sms:+4560660873">Send SMS</a>
+              <a class="button button-dark-outline" href="oliver-bendtsen.vcf" download>Gem kontakt</a>
+              <button class="button button-dark-outline" type="button" data-copy-email="oliverbbdk@gmail.com" hidden>Kopiér e-mail</button>
+            </div>
+            <span class="visually-hidden" data-copy-status role="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="imprint"><div><span>Oliver Benjamin Bendtsen</span><a href="#forside">Til toppen <span aria-hidden="true">↑</span></a></div></footer>
+  </div>
+</body>
+</html>
