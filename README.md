@@ -8,9 +8,15 @@
 - `projekter/` indeholder de fire semesterprojekter og de to hobbyprojekter, Rune Rivals og ROSTATUS.
 - `styles.css` indeholder farver, typografi, navigation og forsidens layout. `projekter.css` indeholder layoutet til cases.
 - `portfolio.js` styrer projektvalg, billedgalleri, videobaggrund, animationer og kopiering af mailadressen.
-- `assets/obb-controller.webp` er den 3D-renderede controller med monogrammet på forsiden. Du kan udskifte den med en transparent WebP-fil i 5:4.
+- `assets/obb-keys.webp` og `assets/obb-mouse.webp` viser det specialbyggede tastatur og musen. `key-*.webp` er de nedtrykkede taster. Bevar placeringerne i `index.html`, hvis du skifter billederne. Den tidligere controller er gemt i `assets/obb-controller.webp` i Git.
 - `assets/oliver-showreel-hd.mp4` og `assets/oliver-showreel-mobile.mp4` er versionerne af den 30 sekunder lange, lydløse videobaggrund. Den øvrige projektvideo, billederne og de lokale skrifter ligger i `assets/` og `fonts/`.
 - `oliver-bendtsen.vcf` er kontaktkortet. Ret det sammen med kontaktsektionen, hvis e-mail eller telefon ændres.
+
+## Interaktioner
+
+- På forsiden reagerer tastaturet på W, A, S og D. Brug 1 eller 2 til at åbne henholdsvis Semester og Hobby.
+- Før markøren ind over et projekt, eller brug Tab til at fokusere på det. På mindre skærme kan du bruge øjeknappen. Selve kortet åbner projektet. På projektsiderne kan du bladre med piletasterne og lukke billedvisningen med Escape.
+- Baggrundsvideoen er fælles for introen og projekterne. Den sættes på pause uden for skærmen. Med reduceret bevægelse eller datasparetilstand vises et stillbillede i stedet.
 
 ## Udgivelse
 

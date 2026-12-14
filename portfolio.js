@@ -54,7 +54,7 @@ const heroVideo = document.querySelector("[data-hero-video]");
 if (heroVideo) {
   let visible = !("IntersectionObserver" in window);
   const syncPlayback = () => {
-    if (visible && !motionPreference.matches && !document.hidden) {
+    if (visible && !motionPreference.matches && !navigator.connection?.saveData && !document.hidden) {
       if (heroVideo.paused) heroVideo.play().catch(() => {
         // The poster remains visible when the browser blocks autoplay.
       });
@@ -72,7 +72,7 @@ if (heroVideo) {
       visible = entry.intersectionRatio >= threshold;
       syncPlayback();
     }, { threshold });
-    observer.observe(heroVideo.closest(".hero"));
+    observer.observe(heroVideo.closest(".reel-frame"));
   } else {
     syncPlayback();
   }
@@ -125,12 +125,19 @@ if (filters) {
   const projects = document.querySelector("#projekter");
   const selectCategory = (hash) => {
     const current = links.find(link => link.hash === hash) || links[0];
+    filters.toggleAttribute("data-hobby", current.hash === "#spilprojekter");
     for (const link of links) {
       if (link === current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
     for (const group of groups) {
-      group.hidden = group.dataset.group !== current.hash.slice(1);
+      const show = group.dataset.group === current.hash.slice(1);
+      const entering = group.hidden && show;
+      group.hidden = !show;
+      if (entering && !motionPreference.matches && group.animate) {
+        group.animate([{ opacity: .4, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+          { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+      }
       group.querySelector(".group-label").classList.add("visually-hidden");
     }
   };
@@ -141,7 +148,13 @@ if (filters) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       selectCategory(link.hash);
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      if (location.hash !== link.hash) {
+        try {
+          history.pushState(null, "", link.hash);
+        } catch {
+          location.hash = link.hash;
+        }
+      }
       if (!filters.contains(link)) {
         projects.focus({ preventScroll: true });
         projects.scrollIntoView();
@@ -150,22 +163,6 @@ if (filters) {
   }
   window.addEventListener("hashchange", () => {
     if (links.some(link => link.hash === location.hash) || !location.hash) selectCategory(location.hash);
-  });
-}
-
-const controller = document.querySelector(".controller");
-if (controller) {
-  controller.addEventListener("pointermove", event => {
-    if (motionPreference.matches || event.pointerType === "touch") return;
-    const rect = controller.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - .5;
-    const y = (event.clientY - rect.top) / rect.height - .5;
-    controller.style.setProperty("--pitch", -14 * y + "deg");
-    controller.style.setProperty("--yaw", x * 17 + "deg");
-    controller.style.setProperty("--roll", x * 6 + "deg");
-  });
-  controller.addEventListener("pointerleave", () => {
-    for (const angle of ["--pitch","--yaw","--roll"]) controller.style.removeProperty(angle);
   });
 }
 
@@ -212,4 +209,209 @@ if (images.length && "HTMLDialogElement" in window) {
     if (event.key === "ArrowLeft") display(active - 1);
     if (event.key === "ArrowRight") display(active + 1);
   });
+}
+
+// Lad udvalgte taster og musen reagere på markøren. Koordinaterne følger Blender-modellens 3D-kamera.
+const rig = document.querySelector(".rig");
+if (rig) {
+  const hero = rig.closest(".hero");
+  const keybed = rig.querySelector(".keybed");
+  const states = [...rig.querySelectorAll(".key-state")];
+  const hints = [...rig.querySelectorAll(".key-hint kbd")];
+  const shortcuts = [...hero.querySelectorAll("[aria-keyshortcuts]")];
+  const held = new Set();
+  const timers = new Map();
+  let hover = "";
+  let frame = 0;
+  let isVisible = true;
+
+  function illuminate() {
+    const active = key => held.has(key) || key === hover;
+    for (const state of states) state.classList.toggle("down", active(state.dataset.key));
+    for (const kbd of hints) kbd.classList.toggle("down", active(kbd.textContent));
+    for (const shortcut of shortcuts) shortcut.classList.toggle("key-down", held.has(shortcut.getAttribute("aria-keyshortcuts")));
+    if (motionPreference.matches) return;
+    rig.style.setProperty("--turn", (Number(active("D")) - Number(active("A"))) * 1.65 + "deg");
+    rig.style.setProperty("--ky", (Number(active("S")) - Number(active("W"))) * 7 + "px");
+  }
+  function over(key) {
+    if (hover === key) return;
+    hover = key;
+    keybed.classList.toggle("over-shortcut", key === "1" || key === "2");
+    illuminate();
+  }
+  function press(key) {
+    clearTimeout(timers.get(key));
+    held.add(key);
+    illuminate();
+  }
+  function release(key) {
+    timers.set(key, setTimeout(() => {
+      held.delete(key);
+      timers.delete(key);
+      illuminate();
+    }, 135));
+  }
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers.clear();
+    held.clear();
+    hover = "";
+    keybed.classList.remove("over-shortcut");
+    illuminate();
+    cancelAnimationFrame(frame);
+    rig.removeAttribute("style");
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (!isVisible) reset();
+    }).observe(rig);
+  }
+  window.addEventListener("blur", reset);
+  motionPreference.addEventListener("change", reset);
+  const supported = new Set(states.map(layer => layer.dataset.key));
+  window.addEventListener("keydown", e => {
+    if (!isVisible || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+        e.target.closest("input,textarea,select,[contenteditable]")) return;
+    const letter = e.key.toUpperCase();
+    if (!supported.has(letter)) return;
+    press(letter);
+    const link = shortcuts.find(a => a.getAttribute("aria-keyshortcuts") === letter);
+    if (link && hero.getBoundingClientRect().bottom > innerHeight * .42) link.click();
+  });
+  window.addEventListener("keyup", e => {
+    const key = e.key.toUpperCase();
+    if (held.has(key)) release(key);
+  });
+  shortcuts.forEach(link => {
+    const hoverShortcut = () => over(link.getAttribute("aria-keyshortcuts"));
+    link.addEventListener("pointerenter", hoverShortcut);
+    link.addEventListener("focus", hoverShortcut);
+    link.addEventListener("pointerleave", () => over(""));
+    link.addEventListener("blur", () => over(""));
+  });
+  function nearestKey(x,y) {
+    const b = keybed.getBoundingClientRect();
+    const u = (x-b.left)/b.width, v = (y-b.top)/b.height;
+    const match = states.find(s => {
+      const dx = (u - parseFloat(s.style.left)/100 - .04352);
+      const dy = (v - parseFloat(s.style.top)/100 - .050);
+      return Math.hypot(dx,dy*.75) < .024;
+    });
+    return match?.dataset.key || "";
+  }
+  rig.addEventListener("pointerdown", e => {
+    const letter = nearestKey(e.clientX,e.clientY);
+    if (letter) { press(letter); release(letter); }
+  });
+  keybed.addEventListener("click", e => {
+    const key = nearestKey(e.clientX, e.clientY);
+    const link = shortcuts.find(a => a.getAttribute("aria-keyshortcuts") === key);
+    if (link) link.click();
+  });
+  rig.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const rect = rig.getBoundingClientRect();
+      const dx = (e.clientX-rect.left)/rect.width - .5;
+      const dy = (e.clientY-rect.top)/rect.height - .5;
+      over(nearestKey(e.clientX,e.clientY));
+      if (motionPreference.matches) return;
+      const css = rig.style;
+      css.setProperty("--rx", -dy*11+"deg");
+      css.setProperty("--ry", dx*12+"deg");
+      css.setProperty("--mx", dx*23+"px");
+      css.setProperty("--my", dy*19+"px");
+      css.setProperty("--light-x", 53+dx*16+"%");
+      css.setProperty("--light-y", 50+dy*15+"%");
+    });
+  });
+  rig.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(frame);
+    over("");
+    rig.removeAttribute("style");
+    illuminate();
+  });
+}
+
+
+// Den samme forhåndsvisning kan udløses med mus, tastatur og berøring.
+const items = document.querySelectorAll(".project-item");
+let closePinned;
+for (const item of items) {
+  const link = item.querySelector(".project-card");
+  const button = item.querySelector(".peek");
+  const media = item.querySelector(".project-media");
+  const film = item.querySelector(".film-preview");
+  let pinned = false, focus = false, hover = false, frame;
+  button.hidden = false;
+  function show() {
+    const active = pinned || focus || hover;
+    item.classList.toggle("is-preview",active);
+    button.setAttribute("aria-pressed", String(pinned));
+    if (!active) {
+      cancelAnimationFrame(frame);
+      item.removeAttribute("style");
+    }
+    if (!film) return;
+    if (active && !document.hidden && (pinned || (!motionPreference.matches && !navigator.connection?.saveData))) {
+      film.play().then(() => film.classList.toggle("playing", !film.paused)).catch(() => {});
+    } else {
+      film.pause();
+      film.classList.remove("playing");
+    }
+  }
+  function close() {
+    if (closePinned === close) closePinned = null;
+    hover = focus = pinned = false;
+    show();
+  }
+  button.addEventListener("click", () => {
+    if (pinned) return close();
+    closePinned?.();
+    closePinned = close;
+    pinned = true;
+    show();
+  });
+  link.addEventListener("pointerenter", e => {
+    if (e.pointerType === "touch") return;
+    if (closePinned && closePinned !== close) closePinned();
+    hover = true;
+    show();
+  });
+  link.addEventListener("pointerleave", () => { hover = false; show(); });
+  link.addEventListener("focus", () => {
+    focus = link.matches(":focus-visible");
+    if (focus && closePinned && closePinned !== close) closePinned();
+    show();
+  });
+  link.addEventListener("blur", () => { focus = false; show(); });
+  item.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  item.addEventListener("pointermove", e => {
+    if (motionPreference.matches || (!hover && !pinned)) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const area = media.getBoundingClientRect();
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const x = clamp((e.clientX-area.left)/area.width);
+      const y = clamp((e.clientY-area.top)/area.height);
+      const style = item.style;
+      style.setProperty("--x", x*100+"%");
+      style.setProperty("--y", y*100+"%");
+      style.setProperty("--split", 6+88*x+"%");
+      style.setProperty("--tilt-x", (0.5-y)*5+"deg");
+      style.setProperty("--tilt-y", (x-.5)*7+"deg");
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && (pinned || hover || focus)) close();
+    }).observe(item);
+  }
+  if (film) {
+    document.addEventListener("visibilitychange", show);
+    motionPreference.addEventListener("change", show);
+  }
 }
