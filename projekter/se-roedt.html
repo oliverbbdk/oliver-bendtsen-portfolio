@@ -1,129 +1,128 @@
 <!doctype html>
 <html lang="da">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141615">
-  <meta name="description" content="SE RØDT er en festivalhjemmeside udviklet som gruppeprojekt på Zealand med fokus på gæster med protanopi.">
-  <title>SE RØDT · Oliver Benjamin Bendtsen</title>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../projekter.css">
-  <script src="../portfolio.js" defer></script>
-</head>
-<body id="forside">
-  <a class="skip-link" href="#indhold">Gå til indhold</a>
-  <div class="frame">
-    <header class="mast">
-      <div class="mast-inner">
-        <a class="wordmark" href="../index.html" aria-label="Oliver Benjamin Bendtsen, forside">obb<span>.</span></a>
-        <nav aria-label="Hovedmenu">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d0e0f">
+    <meta name="description" content="SE RØDT er en festivalhjemmeside udviklet som gruppeprojekt på Zealand med fokus på gæster med protanopi.">
+    <title>SE RØDT · Oliver Benjamin Bendtsen</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/obb.svg">
+    <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css?v=2">
+    <link rel="stylesheet" href="../projekter.css?v=2">
+    <script src="../portfolio.js?v=2" defer></script>
+  </head>
+  <body id="forside">
+    <a class="skip-link" href="#indhold">Gå til indhold</a>
+    <div class="frame">
+      <header class="mast">
+        <div class="mast-inner wrap">
+          <a class="wordmark" href="../index.html#forside" aria-label="Oliver Benjamin Bendtsen, forside">obb<span>.</span></a>
+          <nav aria-label="Hovedmenu">
+            <a href="../index.html#forside">Forside</a>
+            <a href="../index.html#studieprojekter" aria-current="location">Projekter</a>
             <a href="../index.html#om">Om mig</a>
-        <a href="../index.html#studieprojekter">Semester</a>
-        <a href="../index.html#spilprojekter">Hobby</a>
-          <a class="nav-contact" href="../index.html#kontakt">Kontakt <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5 M6 5h9v9"/></svg></a>
-        </nav>
-      </div>
-    </header>
-    <main id="indhold" tabindex="-1">
-      <article class="case-article" aria-labelledby="case-titel">
-        <div class="case-wrap">
-          <div class="case-backbar">
-            <a class="case-back" href="../index.html#studieprojekter"><span aria-hidden="true">←</span> Studieprojekter</a>
-          </div>
-
-          <header class="case-hero case-hero--spawn">
-            <div class="case-heading">
-              <p class="case-kicker">Zealand · FFP3 · Gruppeprojekt</p>
-              <h1 id="case-titel">SE <em>RØDT.</em></h1>
-              <p class="case-lead">Vi byggede en hjemmeside til en fiktiv halloween-filmfestival for mennesker med protanopi, også kaldet rødblindhed. Her kan gæster finde en film, forstå visningerne og prøve billetvalget.</p>
-            </div>
-            <figure class="case-figure">
-              <img src="../assets/se-roedt-forside.jpg" width="1425" height="990" fetchpriority="high" decoding="async" alt="SE RØDTs færdige forside med overskriften Gys i alle farver, en plakat med et øje og links til program og billetter.">
-              <figcaption>Forsiden på gruppens færdige hjemmeside.</figcaption>
-            </figure>
-          </header>
-
-          <dl class="case-facts">
-            <div>
-              <dt>Udfordring og formål</dt>
-              <dd>Gør det muligt at finde en film, kende den valgte dag og vælge billet ved hjælp af tydelig tekst og markeringer.</dd>
-            </div>
-            <div>
-              <dt>Målgruppe</dt>
-              <dd>27–35-årige med protanopi, som interesserer sig for film og planlægger en aften med venner.</dd>
-            </div>
-            <div>
-              <dt>Mit bidrag</dt>
-              <dd>Jeg oprettede gruppens GitHub-repo, samlede hjemmesiden, den lokale browserversion og dokumentationen og beskrev gruppens arbejdsgang i Git.</dd>
-            </div>
-          </dl>
-
-          <section class="case-paper case-status-flow" aria-labelledby="case-proces">
-            <div>
-              <p class="case-kicker">Proces · Double Diamond</p>
-              <h2 id="case-proces">Fra behov <em>til billetvalg.</em></h2>
-              <p>Vi fulgte en mobil brugerrejse fra program og filterforklaring til praktisk info og billetdemo.</p>
-            </div>
-            <ol>
-              <li><strong>Undersøg.</strong> Vi læste om protanopi, kontrast og brug af farve som signal.</li>
-              <li><strong>Afgræns.</strong> Vi beskrev to personaer og valgte en gæst på mobil som udgangspunkt for designet.</li>
-              <li><strong>Udvikl.</strong> Vi tegnede seks Figma-sider og genbrugte navigation og knapper hele vejen fra forsiden til billetvalget.</li>
-              <li><strong>Afprøv.</strong> Vi gennemgik brugerrejsen med tastatur, på mobilbredder og i en simulation af protanopi.</li>
-            </ol>
-          </section>
-
-          <section class="case-section" aria-labelledby="case-tilgaengelighed">
-            <div class="case-section-header">
-              <div>
-                <p class="case-kicker">Resultat · Tilgængelighed</p>
-                <h2 id="case-tilgaengelighed">Det valgte pas <em>er tydeligt.</em></h2>
-              </div>
-              <p>Vi markerede det valgte festivalpas med en ramme og en valgt radioknap. Nederst gentager en tekst billettypen, antallet og prisen. De samme tegn er synlige i protanopi-simuleringen.</p>
-            </div>
-            <div class="case-pair">
-              <figure class="case-figure">
-                <img src="../assets/se-roedt-billet-normal.jpg" width="620" height="278" loading="lazy" decoding="async" alt="Billetdemo med fire billetter. Festivalpasset er valgt med ramme og markeret radioknap. I alt 549 kr. for ét festivalpas.">
-                <figcaption><strong>Normal visning.</strong> Festivalpasset er valgt.</figcaption>
-              </figure>
-              <figure class="case-figure">
-                <img src="../assets/se-roedt-billet-protanopi.jpg" width="620" height="278" loading="lazy" decoding="async" alt="Samme billetdemo med simuleret protanopi. Guldtonen ændrer sig, mens ramme, valg og samlet pris stadig kan aflæses.">
-                <figcaption><strong>Simuleret protanopi.</strong> Skærmbillede fra gruppens aflevering.</figcaption>
-              </figure>
-            </div>
-          </section>
-
-          <section class="case-section case-rural-mechanics" aria-labelledby="case-kode">
-            <div>
-              <p class="case-kicker">Implementering</p>
-              <h2 id="case-kode">Frontend, <em>SEO og GEO.</em></h2>
-            </div>
-            <div>
-              <p>Vi byggede seks responsive sider i HTML, CSS og JavaScript. I programmet er den valgte dag understreget, og <code>aria-pressed</code> formidler valget til skærmlæsere. Før/efter-demoen kan bruges med piletaster, og billetdemoen opdaterer den samlede pris.</p>
-              <p>Vi skrev særskilte titler og beskrivelser til alle sider og holdt dato, sted og priser ens på tværs af dem. FAQ-svarene er synlige på siden og afspejles i de strukturerede data.</p>
-            </div>
-          </section>
-
-          <section class="case-check" aria-labelledby="case-test">
-            <h2 id="case-test">Test og næste skridt</h2>
-            <div>
-              <p>I en intern tænke-højt-test med simuleret protanopi løste gruppen alle fem opgaver. De fandt en film, skiftede dag, forklarede filteret, fandt adgangsforhold og aflæste prisen for to lørdagsbilletter.</p>
-              <p>Næste skridt er at gentage brugerrejsen på mobil med personer med protanopi og se, om de genkender samme signaler.</p>
-            </div>
-          </section>
-
-          <a class="case-next" href="plads-til-leg-og-ro.html">
-            <div><span class="case-kicker">Næste projekt</span><strong>Plads til leg og ro</strong></div>
-            <span class="case-next-arrow" aria-hidden="true">↗</span>
-          </a>
+          </nav>
+          <a class="nav-contact" href="../index.html#kontakt">Kontakt <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
-      </article>
-    </main>
-    <footer class="imprint">
-      <div>
-        <span>Oliver Benjamin Bendtsen</span>
-        <a href="../index.html">Til forsiden <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5 M6 5h9v9"/></svg></a>
-      </div>
-    </footer>
-  </div>
-</body>
+      </header>
+      <main id="indhold" tabindex="-1">
+        <article class="case-article" aria-labelledby="case-titel">
+          <div class="case-wrap">
+            <div class="case-backbar">
+              <a class="case-back" href="../index.html#studieprojekter"><span aria-hidden="true">←</span> Semesterprojekter</a>
+            </div>
+
+            <header class="case-hero case-hero--spawn">
+              <div class="case-heading">
+                <p class="case-kicker">Zealand · FFP3 · Gruppeprojekt</p>
+                <h1 id="case-titel">SE <em>RØDT.</em></h1>
+                <p class="case-lead">Vi byggede en hjemmeside til en fiktiv halloween-filmfestival for mennesker med protanopi, også kaldet rødblindhed. Her kan gæster finde en film, forstå visningerne og prøve billetvalget.</p>
+              </div>
+              <figure class="case-figure">
+                <img src="../assets/se-roedt-forside.jpg" width="1425" height="990" fetchpriority="high" decoding="async" alt="SE RØDTs færdige forside med overskriften Gys i alle farver, en plakat med et øje og links til program og billetter.">
+                <figcaption>Forsiden på gruppens færdige hjemmeside.</figcaption>
+              </figure>
+            </header>
+
+            <dl class="case-facts">
+              <div>
+                <dt>Udfordring og formål</dt>
+                <dd>Gør det muligt at finde en film, kende den valgte dag og vælge billet ved hjælp af tydelig tekst og markeringer.</dd>
+              </div>
+              <div>
+                <dt>Målgruppe</dt>
+                <dd>27–35-årige med protanopi, som interesserer sig for film og planlægger en aften med venner.</dd>
+              </div>
+              <div>
+                <dt>Mit bidrag</dt>
+                <dd>Jeg oprettede gruppens GitHub-repo, samlede hjemmesiden, den lokale browserversion og dokumentationen og beskrev gruppens arbejdsgang i Git.</dd>
+              </div>
+            </dl>
+
+            <section class="case-paper case-status-flow" aria-labelledby="case-proces">
+              <div>
+                <p class="case-kicker">Proces · Double Diamond</p>
+                <h2 id="case-proces">Fra behov <em>til billetvalg.</em></h2>
+                <p>Vi fulgte en mobil brugerrejse fra program og filterforklaring til praktisk info og billetdemo.</p>
+              </div>
+              <ol>
+                <li><strong>Undersøg.</strong> Vi læste om protanopi, kontrast og brug af farve som signal.</li>
+                <li><strong>Afgræns.</strong> Vi beskrev to personaer og valgte en gæst på mobil som udgangspunkt for designet.</li>
+                <li><strong>Udvikl.</strong> Vi tegnede seks Figma-sider og genbrugte navigation og knapper hele vejen fra forsiden til billetvalget.</li>
+                <li><strong>Afprøv.</strong> Vi gennemgik brugerrejsen med tastatur, på mobilbredder og i en simulation af protanopi.</li>
+              </ol>
+            </section>
+
+            <section class="case-section" aria-labelledby="case-tilgaengelighed">
+              <div class="case-section-header">
+                <div>
+                  <p class="case-kicker">Resultat · Tilgængelighed</p>
+                  <h2 id="case-tilgaengelighed">Det valgte pas <em>er tydeligt.</em></h2>
+                </div>
+                <p>Vi markerede det valgte festivalpas med en ramme og en valgt radioknap. Nederst gentager en tekst billettypen, antallet og prisen. De samme tegn er synlige i protanopi-simuleringen.</p>
+              </div>
+              <div class="case-pair">
+                <figure class="case-figure">
+                  <img src="../assets/se-roedt-billet-normal.jpg" width="620" height="278" loading="lazy" decoding="async" alt="Billetdemo med fire billetter. Festivalpasset er valgt med ramme og markeret radioknap. I alt 549 kr. for ét festivalpas.">
+                  <figcaption><strong>Normal visning.</strong> Festivalpasset er valgt.</figcaption>
+                </figure>
+                <figure class="case-figure">
+                  <img src="../assets/se-roedt-billet-protanopi.jpg" width="620" height="278" loading="lazy" decoding="async" alt="Samme billetdemo med simuleret protanopi. Guldtonen ændrer sig, mens ramme, valg og samlet pris stadig kan aflæses.">
+                  <figcaption><strong>Simuleret protanopi.</strong> Skærmbillede fra gruppens aflevering.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="case-section case-rural-mechanics" aria-labelledby="case-kode">
+              <div>
+                <p class="case-kicker">Implementering</p>
+                <h2 id="case-kode">Frontend, <em>SEO og GEO.</em></h2>
+              </div>
+              <div>
+                <p>Vi byggede seks responsive sider i HTML, CSS og JavaScript. I programmet er den valgte dag understreget, og <code>aria-pressed</code> formidler valget til skærmlæsere. Før/efter-demoen kan bruges med piletaster, og billetdemoen opdaterer den samlede pris.</p>
+                <p>Vi skrev særskilte titler og beskrivelser til alle sider og holdt dato, sted og priser ens på tværs af dem. FAQ-svarene er synlige på siden og afspejles i de strukturerede data.</p>
+              </div>
+            </section>
+
+            <section class="case-check" aria-labelledby="case-test">
+              <h2 id="case-test">Test og næste skridt</h2>
+              <div>
+                <p>I en intern tænke-højt-test med simuleret protanopi løste gruppen alle fem opgaver. De fandt en film, skiftede dag, forklarede filteret, fandt adgangsforhold og aflæste prisen for to lørdagsbilletter.</p>
+                <p>Næste skridt er at gentage brugerrejsen på mobil med personer med protanopi og se, om de genkender samme signaler.</p>
+                <p><a href="https://www.figma.com/design/9EB0DIgFwZCxGpN0mzkTSF/Halloween-Projekt">Se SE RØDT i Figma</a></p>
+              </div>
+            </section>
+
+            <a class="case-next" href="plads-til-leg-og-ro.html">
+              <div><span class="case-kicker">Næste projekt</span><strong>Plads til leg og ro</strong></div>
+              <span class="case-next-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </main>
+      <footer class="imprint"><div class="wrap"><span>Oliver Benjamin Bendtsen</span><a href="../index.html">Til forsiden <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></footer>
+    </div>
+  </body>
 </html>

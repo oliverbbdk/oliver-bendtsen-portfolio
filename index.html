@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141615">
+  <meta name="theme-color" content="#0d0e0f">
   <meta name="description" content="Oliver Benjamin Bendtsen. Se mine spilprojekter i Unity og Roblox Studio og mit arbejde fra Multimediedesign Online på Zealand.">
   <title>Oliver Benjamin Bendtsen · Design, kode og spil</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="assets/obb.svg">
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="portfolio.js?v=2" defer></script>
 </head>
 <body id="forside">
   <a class="skip-link" href="#indhold">Gå til indhold</a>
   <div class="frame">
     <header class="mast mast--home">
-      <div class="mast-inner">
+      <div class="mast-inner wrap">
         <a class="wordmark" href="#forside" aria-label="Oliver Benjamin Bendtsen, forside">obb<span>.</span></a>
         <nav aria-label="Hovedmenu">
+          <a href="#forside" aria-current="location">Forside</a>
+          <a href="#projekter">Projekter</a>
           <a href="#om">Om mig</a>
-          <a href="#studieprojekter">Semester</a>
-          <a href="#spilprojekter">Hobby</a>
-          <a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
         </nav>
+        <a class="nav-contact" href="#kontakt">Kontakt <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
     </header>
 
@@ -32,92 +35,121 @@
             <source src="assets/oliver-showreel-hd.mp4" type="video/mp4">
           </video>
         </div>
-        <div class="hero-intro wrap">
-          <p class="eyebrow">Multimediedesign &amp; spiludvikling</p>
-          <h1 id="hero-title">Hej, jeg er <em>Oliver.</em></h1>
-          <p class="hero-lead">Jeg læser multimediedesign på Zealand og laver spil i Unity og Roblox Studio. Her kan du se, hvad jeg bygger, og lære mig at kende.</p>
-          <nav class="hero-actions" aria-label="Udforsk mine projekter">
-            <a class="button button-gold" href="#studieprojekter">Semester <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="#spilprojekter">Hobby <span aria-hidden="true">↓</span></a>
+        <div class="hero-inner wrap">
+          <div class="hero-intro">
+            <p class="eyebrow">Multimediedesign &amp; spiludvikling</p>
+            <h1 id="hero-title">Oliver Benjamin <em>Bendtsen.</em></h1>
+            <p class="hero-lead">Jeg læser multimediedesign på Zealand. Jeg designer brugerflader, koder hjemmesider og bygger spil i Unity og Roblox Studio.</p>
+            <nav class="hero-actions" aria-label="Udforsk mine projekter">
+              <a class="button button-gold" href="#studieprojekter"><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Semester <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+              <a class="button button-outline" href="#spilprojekter"><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10c2 0 3.2 1.7 3.7 4.1l1.5 7.9c.4 2.8-2.7 3.7-4.3 1.9L15.3 16H8.7l-2.6 2.9c-1.6 1.8-4.7.9-4.3-1.9l1.5-7.9C3.8 6.7 5 5 7 5ZM6 10.5h4M8 8.5v4M16 11.6h.25m1.3-2.35h.25"/></svg>Hobby <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </nav>
+          </div>
+          <a class="controller" href="#spilprojekter" aria-label="Udforsk mine spilprojekter">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <span class="controller-float"><img src="assets/obb-controller.webp" alt="Sort og gylden spilcontroller med mit obb.-mærke" width="2000" height="1600" fetchpriority="high"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="work-section wrap" id="projekter" aria-labelledby="work-title" tabindex="-1">
+        <span class="work-anchor" id="studieprojekter"></span>
+        <span class="work-anchor" id="spilprojekter"></span>
+        <header class="section-heading">
+          <h2 class="section-title" id="work-title">Udvalgte <em>projekter</em></h2>
+          <nav class="filters" aria-label="Vis projekter" hidden>
+            <a href="#studieprojekter">Semester <span>04</span></a>
+            <a href="#spilprojekter">Hobby <span>02</span></a>
           </nav>
+        </header>
+        <div class="project-list">
+          <div class="project-group" data-group="studieprojekter">
+            <h3 class="group-label">Semester</h3>
+            <div class="project-grid">
+            <a class="project-card" href="projekter/flowmate.html" aria-labelledby="flowmate-name" data-reveal>
+              <div class="project-media media-flowmate"><div class="art"><div class="window"><img decoding="async" src="assets/flowmate-forside.png" alt="FlowMate med det orange ur og knappen Start mål" width="1440" height="900"></div></div></div>
+              <div class="project-details">
+                <p class="project-type">Interaktionsdesign · Figma</p>
+                <div class="project-title"><h3 id="flowmate-name">FlowMate</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Hvordan kommer man i gang med en stor opgave? Jeg designede en prototype, hvor man kan begynde med 30 minutter.</p>
+              </div>
+            </a>
+            <a class="project-card" href="projekter/spawn.html" aria-labelledby="spawn-name" data-reveal>
+              <div class="project-media media-spawn"><div class="art"><div class="window"><img decoding="async" src="assets/spawn-home-crop.png" alt="SPAWN-guidens forside for nye pc-spillere" width="1280" height="828"></div></div></div>
+              <div class="project-details">
+                <p class="project-type">Webdesign · Frontend</p>
+                <div class="project-title"><h3 id="spawn-name">SPAWN</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Jeg designede en guide, der hjælper nye gamere med at vælge et spil og se, om det kan køre på deres pc.</p>
+              </div>
+            </a>
+            <a class="project-card" href="projekter/se-roedt.html" aria-labelledby="se-roedt-name" data-reveal>
+              <div class="project-media media-se-roedt"><div class="art"><img decoding="async" loading="lazy" src="assets/se-roedt-forside.jpg" alt="Det illustrerede øje fra filmfestivalen SE RØDT" width="1425" height="990"></div></div>
+              <div class="project-details">
+                <p class="project-type">Tilgængelighed · Gruppearbejde</p>
+                <div class="project-title"><h3 id="se-roedt-name">SE RØDT</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Vi designede et festivalprogram, der kan bruges med rødblindhed. Jeg samlede siden og styrede vores arbejde i Git.</p>
+              </div>
+            </a>
+            <a class="project-card" href="projekter/plads-til-leg-og-ro.html" aria-labelledby="plads-til-leg-og-ro-name" data-reveal>
+              <div class="project-media media-plads-til-leg-og-ro"><div class="art"><div class="stills"><img decoding="async" loading="lazy" src="assets/leg-ro-klatre.jpg" alt="Min kat klatrer på kradsetræet" width="360" height="640"><img decoding="async" loading="lazy" src="assets/leg-ro-poster.jpg" alt="Katten hviler øverst i træet" width="360" height="640"><img decoding="async" loading="lazy" src="assets/leg-ro-hule.jpg" alt="Katten i hulen på kradsetræet" width="360" height="640"></div></div></div>
+              <div class="project-details">
+                <p class="project-type">Video · Sociale medier</p>
+                <div class="project-title"><h3 id="plads-til-leg-og-ro-name">Plads til leg og ro</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Jeg fulgte min kat fra leg til lur og klippede en kort produktfilm i højformat.</p>
+              </div>
+            </a>
+            </div>
+          </div>
+          <div class="project-group" data-group="spilprojekter">
+            <h3 class="group-label">Hobby</h3>
+            <div class="project-grid">
+            <a class="project-card" href="projekter/rune-rivals.html" aria-labelledby="rune-rivals-name" data-reveal>
+              <div class="project-media media-rune-rivals"><div class="art"><img decoding="async" src="assets/rune-rivals-ice-patch.jpg" alt="Det blå isfelt på bordet i en kamp i Rune Rivals" width="1920" height="857" loading="lazy"></div></div>
+              <div class="project-details">
+                <p class="project-type">Roblox Studio · Spilprogrammering</p>
+                <div class="project-title"><h3 id="rune-rivals-name">Rune Rivals</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Hvordan holder man øje med både bolden og en magisk evne? Jeg arbejdede med et isfelt midt i en bordtenniskamp.</p>
+              </div>
+            </a>
+            <a class="project-card" href="projekter/rostatus.html" aria-labelledby="rostatus-name" data-reveal>
+              <div class="project-media media-rostatus"><div class="art"><img decoding="async" class="feed" src="assets/rostatus-home.jpg" alt="Spillerens feed i ROSTATUS" width="1273" height="912" loading="lazy"><img decoding="async" class="phone" src="assets/rostatus-mobile.jpg" alt="Spillets mobilvisning" width="539" height="1078" loading="lazy"></div></div>
+              <div class="project-details">
+                <p class="project-type">Roblox Studio · Interface og spiltest</p>
+                <div class="project-title"><h3 id="rostatus-name">ROSTATUS</h3><span><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+                <p>Jeg satte retningen for spillerens feed og testede, hvordan opslag giver reaktioner, og om fremskridt bliver gemt.</p>
+              </div>
+            </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="about-panel" id="om" aria-labelledby="about-title" tabindex="-1">
-        <div class="wrap about-grid">
+        <div class="wrap split">
           <div data-reveal>
             <p class="eyebrow">Om mig</p>
-            <h2 class="section-title" id="about-title">Hvad får os til at <em>leve os ind i det?</em></h2>
+            <h2 class="section-title" id="about-title">Det begyndte<br>med <em>spil.</em></h2>
           </div>
           <div class="about-copy" data-reveal>
-            <p>Mit fulde navn er Oliver Benjamin Bendtsen. Jeg interesserer mig for, hvordan man skaber oplevelser, der fanger mennesker. Når jeg designer et spil eller en hjemmeside, tænker jeg over, hvad der giver folk lyst til at udforske videre.</p>
-            <p>Min far er spiludvikler, og jeg har hentet meget af min inspiration og kreative retning hos ham. Jeg arbejder i Unity og er for nylig begyndt at kode i Roblox Studio. Her er jeg nysgerrig på, hvad der sker, når en idé bliver til noget, andre faktisk kan spille.</p>
-            <p class="about-placement">Jeg søger praktik, hvor jeg kan arbejde med brugerflader, design og kode.</p>
+            <p>Min far er spiludvikler. Fra ham har jeg især fået lysten til at finde ud af, hvad der får folk til at blive lidt længere i et spil.</p>
+            <p>Jeg arbejder i Unity og er for nylig begyndt at kode i Roblox Studio. I mit bordtennisspil <a href="projekter/rune-rivals.html">Rune Rivals</a> sidder jeg for eksempel med et ret konkret spørgsmål. Hvordan viser jeg, at en evne er klar, uden at spilleren mister bolden af syne?</p>
+            <p>På Multimediedesign Online på Zealand arbejder jeg med det samme i en anden form. Jeg tegner brugerens vej gennem en side i Figma, bygger den i HTML, CSS og JavaScript og undersøger, hvor man kan gå i stå.</p>
+            <a class="text-link" href="#kontakt">Jeg søger praktik inden for design og frontend <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
       </section>
 
-      <div id="projekter" tabindex="-1">
-        <section class="work-section wrap" id="studieprojekter" aria-labelledby="study-title" tabindex="-1">
-          <header class="section-heading" data-reveal>
-            <div><p class="eyebrow">Multimediedesign Online · Zealand</p><h2 class="section-title" id="study-title">Semester<em>.</em></h2></div>
-            <p>Fire projekter fra 1. semester, hvor jeg arbejdede med prototyper, frontend, tilgængelighed og video.</p>
-          </header>
-          <div class="project-grid">
-            <a class="project-card" href="projekter/flowmate.html" aria-labelledby="flowmate-name" data-reveal>
-              <div class="project-media media-flowmate"><img src="assets/flowmate-forside.png" alt="FlowMate-prototype med knap til at starte et mål" width="1440" height="900" loading="lazy" decoding="async"></div>
-              <div class="project-details"><p class="project-type">Tema 1 · Figma og interaktionsdesign</p><div class="project-title"><h3 id="flowmate-name">FlowMate</h3><span aria-hidden="true">↗</span></div><p>Jeg gjorde det lettere at gå fra et stort mål til en kort session, man kan starte med det samme.</p></div>
-            </a>
-            <a class="project-card" href="projekter/spawn.html" aria-labelledby="spawn-name" data-reveal>
-              <div class="project-media media-spawn"><img src="assets/spawn-website-result.jpg" alt="Forsiden på den kodede SPAWN-webguide" width="1280" height="1085" loading="lazy" decoding="async"></div>
-              <div class="project-details"><p class="project-type">Tema 2 · Webdesign og frontend</p><div class="project-title"><h3 id="spawn-name">SPAWN</h3><span aria-hidden="true">↗</span></div><p>Jeg gik fra en Figma-prototype til en responsiv webguide, der hjælper nye gamere med at vælge spil.</p></div>
-            </a>
-            <a class="project-card" href="projekter/se-roedt.html" aria-labelledby="seroedt-name" data-reveal>
-              <div class="project-media media-seroedt"><img src="assets/se-roedt-forside.jpg" alt="Forsiden på filmfestivalens hjemmeside med et stort illustreret øje" width="1425" height="990" loading="lazy" decoding="async"></div>
-              <div class="project-details"><p class="project-type">Tema 3 · UX og tilgængelighed</p><div class="project-title"><h3 id="seroedt-name">SE RØDT</h3><span aria-hidden="true">↗</span></div><p>I et gruppeprojekt arbejdede vi med at gøre filmprogram og billetvalg læsbart for brugere med protanopi.</p></div>
-            </a>
-            <a class="project-card" href="projekter/plads-til-leg-og-ro.html" aria-labelledby="leg-ro-name" data-reveal>
-              <div class="project-media media-film"><img src="assets/leg-ro-klatre.jpg" alt="Min kat klatrer på et kradsetræ" width="360" height="640" loading="lazy" decoding="async"><img src="assets/leg-ro-poster.jpg" alt="Katten hviler på toppen af træet" width="360" height="640" loading="lazy" decoding="async"></div>
-              <div class="project-details"><p class="project-type">Tema 4 · Video og SoMe</p><div class="project-title"><h3 id="leg-ro-name">Plads til leg og ro</h3><span aria-hidden="true">↗</span></div><p>Jeg filmede min kat og klippede en kort produktfortælling beregnet til mobil.</p></div>
-            </a>
-          </div>
-          <div class="study-learning" data-reveal>
-            <h3>Det har jeg lært</h3>
-            <dl>
-              <div><dt>Figma og brugerflows</dt><dd>Fra målgruppe og persona til en klikbar prototype.</dd></div>
-              <div><dt>Frontend og tilgængelighed</dt><dd>Responsivt layout, JavaScript, Git og test af kontrast, tastatur og navigation.</dd></div>
-              <div><dt>Visuel fortælling</dt><dd>Komposition, klipperytme og tekst, der fungerer på mobil.</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section class="hobby-panel" id="spilprojekter" aria-labelledby="hobby-title" tabindex="-1">
-          <div class="wrap work-section">
-            <header class="section-heading" data-reveal>
-              <div><p class="eyebrow">Roblox Studio</p><h2 class="section-title" id="hobby-title">Hobby<em>.</em></h2></div>
-              <p>Her bruger jeg fritiden på spildesign, prototyper og små forsøg, der ændrer måden, et spil føles på.</p>
-            </header>
-            <div class="project-grid">
-              <a class="project-card" href="projekter/rune-rivals.html" aria-labelledby="rune-name" data-reveal>
-                <div class="project-media media-rune"><img src="assets/rune-rivals-ice-patch.jpg" alt="En bordtenniskamp i Rune Rivals med et blåt isfelt" width="1920" height="857" loading="lazy" decoding="async"></div>
-                <div class="project-details"><p class="project-type">Roblox Studio · Spilprogrammering</p><div class="project-title"><h3 id="rune-name">Rune Rivals</h3><span aria-hidden="true">↗</span></div><p>Jeg afprøvede, hvordan et isfelt på bordet gør en evne tydelig midt i en kamp.</p></div>
-              </a>
-              <a class="project-card" href="projekter/rostatus.html" aria-labelledby="rostatus-name" data-reveal>
-                <div class="project-media media-rostatus"><img src="assets/rostatus-home.jpg" alt="ROSTATUS-betaens sociale feed i Roblox Studio" width="1273" height="912" loading="lazy" decoding="async"></div>
-                <div class="project-details"><p class="project-type">Roblox Studio · UI og spiltest</p><div class="project-title"><h3 id="rostatus-name">ROSTATUS</h3><span aria-hidden="true">↗</span></div><p>Jeg satte retningen for feedet og testede reaktioner og gemt fremgang i betaen.</p></div>
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
-
       <section class="contact-panel" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
-        <div class="wrap contact-grid">
-          <div data-reveal><p class="eyebrow">Kontakt</p><h2 class="section-title" id="contact-title">Lad os <em>tale sammen.</em></h2><p class="contact-lead">Har du en praktikplads eller lyst til at høre mere om et af mine projekter? Så skriv eller ring endelig.</p></div>
+        <div class="wrap split">
+          <div data-reveal>
+            <p class="eyebrow">Kontakt</p>
+            <h2 class="section-title" id="contact-title">Lad os <em>tale sammen.</em></h2>
+            <p class="contact-lead">Har du en praktikplads, eller er du nysgerrig på et af mine projekter? Skriv eller ring til mig.</p>
+          </div>
           <div class="contact-details" data-reveal>
             <h3>Oliver Benjamin Bendtsen</h3>
-            <a class="contact-row" href="mailto:oliverbbdk@gmail.com"><span>E-mail</span><strong>oliverbbdk@gmail.com</strong><span aria-hidden="true">↗</span></a>
-            <a class="contact-row" href="tel:+4560660873"><span>Telefon</span><strong>+45 60 66 08 73</strong><span aria-hidden="true">↗</span></a>
+            <a class="contact-row" href="mailto:oliverbbdk@gmail.com"><span>E-mail</span><strong>oliverbbdk@gmail.com</strong><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="contact-row" href="tel:+4560660873"><span>Telefon</span><strong>+45 60 66 08 73</strong><svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
             <div class="contact-actions">
               <a class="button button-dark-outline" href="sms:+4560660873">Send SMS</a>
               <a class="button button-dark-outline" href="oliver-bendtsen.vcf" download>Gem kontakt</a>
@@ -128,7 +160,7 @@
         </div>
       </section>
     </main>
-    <footer class="imprint"><div><span>Oliver Benjamin Bendtsen</span><a href="#forside">Til toppen <span aria-hidden="true">↑</span></a></div></footer>
+    <footer class="imprint"><div class="wrap"><span>Oliver Benjamin Bendtsen</span><a href="#forside">Til toppen <svg width="20" height="20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></footer>
   </div>
 </body>
 </html>
