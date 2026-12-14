@@ -217,7 +217,6 @@ if (rig) {
   const hero = rig.closest(".hero");
   const keybed = rig.querySelector(".keybed");
   const states = [...rig.querySelectorAll(".key-state")];
-  const hints = [...rig.querySelectorAll(".key-hint kbd")];
   const shortcuts = [...hero.querySelectorAll("[aria-keyshortcuts]")];
   const held = new Set();
   const timers = new Map();
@@ -228,11 +227,7 @@ if (rig) {
   function illuminate() {
     const active = key => held.has(key) || key === hover;
     for (const state of states) state.classList.toggle("down", active(state.dataset.key));
-    for (const kbd of hints) kbd.classList.toggle("down", active(kbd.textContent));
     for (const shortcut of shortcuts) shortcut.classList.toggle("key-down", held.has(shortcut.getAttribute("aria-keyshortcuts")));
-    if (motionPreference.matches) return;
-    rig.style.setProperty("--turn", (Number(active("D")) - Number(active("A"))) * 1.65 + "deg");
-    rig.style.setProperty("--ky", (Number(active("S")) - Number(active("W"))) * 7 + "px");
   }
   function over(key) {
     if (hover === key) return;
@@ -270,18 +265,17 @@ if (rig) {
   }
   window.addEventListener("blur", reset);
   motionPreference.addEventListener("change", reset);
-  const supported = new Set(states.map(layer => layer.dataset.key));
+  const supported = new Set(shortcuts.map(link => link.getAttribute("aria-keyshortcuts")));
   window.addEventListener("keydown", e => {
     if (!isVisible || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
         e.target.closest("input,textarea,select,[contenteditable]")) return;
-    const letter = e.key.toUpperCase();
-    if (!supported.has(letter)) return;
-    press(letter);
-    const link = shortcuts.find(a => a.getAttribute("aria-keyshortcuts") === letter);
+    if (!supported.has(e.key)) return;
+    press(e.key);
+    const link = shortcuts.find(a => a.getAttribute("aria-keyshortcuts") === e.key);
     if (link && hero.getBoundingClientRect().bottom > innerHeight * .42) link.click();
   });
   window.addEventListener("keyup", e => {
-    const key = e.key.toUpperCase();
+    const key = e.key;
     if (held.has(key)) release(key);
   });
   shortcuts.forEach(link => {
