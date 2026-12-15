@@ -14,9 +14,15 @@
 
 ## Interaktioner
 
-- Brug 1 eller 2 på forsiden til at åbne henholdsvis Semester og Hobby.
+- Brug 1 eller 2 på forsiden til at åbne henholdsvis Semester og Hobby. Genvejene kan slås fra i sidefoden.
 - Før markøren ind over et projekt, eller brug Tab til at fokusere på det. På mindre skærme kan du bruge øjeknappen. Selve kortet åbner projektet. På projektsiderne kan du bladre med piletasterne og lukke billedvisningen med Escape.
 - Baggrundsvideoen er fælles for introen og projekterne. Den sættes på pause uden for skærmen. Med reduceret bevægelse eller datasparetilstand vises et stillbillede i stedet.
+
+## Søgemaskiner og AI-søgning
+
+Hver af de syv sider har sin egen titel, beskrivelse, foretrukne webadresse og Open Graph-oplysninger. De officielle webadresser står i `sitemap.xml`, som der er et link til i `robots.txt`.
+
+På forsiden står de tre spørgsmål om praktik i `#praktik`. Hvis du ændrer dem, skal du også rette de tilsvarende spørgsmål og svar i JSON-LD i `head`. I projektfilerne skal titel og indledning stemme med beskrivelsen af projektet i `CreativeWork`. SE RØDT er et gruppeprojekt. Alle siderne handler om Olivers portfolio.
 
 ## Udgivelse
 

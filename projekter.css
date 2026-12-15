@@ -47,7 +47,7 @@
 
 .case-article .case-kicker,
 .case-article .case-facts dt {
-  color: var(--case-gold);
+  color: inherit;
   font: 600 12px/1.3 var(--case-sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -70,7 +70,7 @@
   line-height: 0.98;
   letter-spacing: -0.019em;
 }
-.case-article :is(h1, h2) em { color: var(--case-gold); font-weight: 400; }
+.case-article :is(h1, h2) em { color: inherit; font-weight: 400; }
 .case-article .case-lead {
   max-width: 530px;
   color: var(--case-muted);
@@ -182,7 +182,7 @@
   color: var(--case-paper-ink);
 }
 .case-article .case-paper h2 { color: var(--case-paper-ink); }
-.case-article .case-paper :is(h2 em, .case-kicker) { color: var(--case-paper-accent); }
+.case-article .case-paper .case-kicker { color: var(--case-paper-ink); }
 .case-article .case-paper p:not(.case-kicker) { margin-top: 14px; }
 .case-article .case-paper figcaption { color: #554C3D; }
 .case-article .case-paper img { border-color: #B5A68E; }
@@ -222,7 +222,13 @@
   border: 1px solid var(--case-rule);
   background: #191B17;
 }
-.case-article .case-check h2 { color: var(--case-gold); font-size: clamp(31px, 3.2cqw, 48px); }
+.case-article .case-check h2 { font-size: clamp(31px, 3.2cqw, 48px); }
+.case-article .search-example { align-items: start; }
+.case-article [id] { scroll-margin-top: 1.65rem; }
+.case-article .search-example h2 + p { max-width: 39ch; margin-top: 1.15em; }
+.search-example h3 { font: 600 1.12rem/1.4 var(--case-sans); margin-bottom: .35em; }
+.search-example p + h3 { margin-top: 1.45em; }
+.search-example .case-kicker + h2 { font-size: clamp(41px,5.1cqw,76px); }
 .case-article .case-check p { color: var(--case-muted); font-size: 16px; text-wrap: pretty; }
 .case-article .case-next {
   display: flex;
@@ -242,7 +248,7 @@
   font: 400 clamp(39px, 5.3cqw, 76px)/0.96 var(--case-serif);
   letter-spacing: -0.018em;
 }
-.case-article .case-next:hover strong { color: var(--case-gold); }
+.case-article .case-next:hover strong { text-decoration: underline; text-decoration-thickness: .025em; text-underline-offset: .12em; }
 .case-article .case-next-arrow { color: var(--case-gold); font-size: clamp(22px, 3.5cqw, 46px); }
 
 @container (max-width: 700px) {

@@ -123,6 +123,14 @@ if (filters) {
   const links = [...filters.querySelectorAll("a")];
   const groups = document.querySelectorAll("[data-group]");
   const projects = document.querySelector("#projekter");
+  // Med filtre skal man lande ved begge faner. Uden JavaScript er grupperne selv mål for linkene.
+  for (const group of groups) {
+    const anchor = document.createElement("span");
+    anchor.className = "work-anchor";
+    anchor.id = group.id;
+    group.removeAttribute("id");
+    projects.prepend(anchor);
+  }
   const selectCategory = (hash) => {
     const current = links.find(link => link.hash === hash) || links[0];
     filters.toggleAttribute("data-hobby", current.hash === "#spilprojekter");
@@ -218,6 +226,29 @@ if (rig) {
   const keybed = rig.querySelector(".keybed");
   const states = [...rig.querySelectorAll(".key-state")];
   const shortcuts = [...hero.querySelectorAll("[aria-keyshortcuts]")];
+  const keyOf = new Map(shortcuts.map(link => [link, link.getAttribute("aria-keyshortcuts")]));
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "shortcut-toggle";
+  toggle.setAttribute("aria-label", "Genvejstaster 1 og 2");
+  let keysOn = true;
+  try { keysOn = localStorage.getItem("obb-shortcuts") !== "off"; } catch { /* Privat vindue */ }
+  function showKeySetting() {
+    toggle.setAttribute("aria-pressed", String(keysOn));
+    toggle.textContent = "Genvejstaster 1 og 2 " + (keysOn ? "til" : "fra");
+    for (const link of shortcuts) {
+      if (keysOn) link.setAttribute("aria-keyshortcuts", keyOf.get(link));
+      else link.removeAttribute("aria-keyshortcuts");
+      link.querySelector("kbd").hidden = !keysOn;
+    }
+  }
+  toggle.addEventListener("click", () => {
+    keysOn = !keysOn;
+    try { localStorage.setItem("obb-shortcuts", keysOn ? "on" : "off"); } catch { /* Brug valget på denne side */ }
+    showKeySetting();
+  });
+  document.querySelector(".imprint a").before(toggle);
+  showKeySetting();
   const held = new Set();
   const timers = new Map();
   let hover = "";
@@ -265,9 +296,9 @@ if (rig) {
   }
   window.addEventListener("blur", reset);
   motionPreference.addEventListener("change", reset);
-  const supported = new Set(shortcuts.map(link => link.getAttribute("aria-keyshortcuts")));
+  const supported = new Set(keyOf.values());
   window.addEventListener("keydown", e => {
-    if (!isVisible || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+    if (!keysOn || !isVisible || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
         e.target.closest("input,textarea,select,[contenteditable]")) return;
     if (!supported.has(e.key)) return;
     press(e.key);
@@ -279,7 +310,7 @@ if (rig) {
     if (held.has(key)) release(key);
   });
   shortcuts.forEach(link => {
-    const hoverShortcut = () => over(link.getAttribute("aria-keyshortcuts"));
+    const hoverShortcut = () => over(keyOf.get(link));
     link.addEventListener("pointerenter", hoverShortcut);
     link.addEventListener("focus", hoverShortcut);
     link.addEventListener("pointerleave", () => over(""));
@@ -301,7 +332,7 @@ if (rig) {
   });
   keybed.addEventListener("click", e => {
     const key = nearestKey(e.clientX, e.clientY);
-    const link = shortcuts.find(a => a.getAttribute("aria-keyshortcuts") === key);
+    const link = shortcuts.find(a => keyOf.get(a) === key);
     if (link) link.click();
   });
   rig.addEventListener("pointermove", e => {
