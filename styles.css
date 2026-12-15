@@ -357,7 +357,8 @@ button { font: inherit; cursor: pointer; color: inherit; background: none; borde
 .practice .section-title { margin: 0; font-size: clamp(2.9rem,4.35vw,4.6rem); text-wrap: balance; }
 .practice details { border-bottom: 1px solid #24211d42; }
 .practice summary {
-  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-inline-end: 4px;
   padding-block: 1.04em; font-size: clamp(1.05rem,1.3vw,1.28rem);
   font-weight: 600; line-height: 1.4; letter-spacing: -.025em;
   list-style: none; cursor: pointer;
@@ -372,7 +373,7 @@ button { font: inherit; cursor: pointer; color: inherit; background: none; borde
 }
 .practice details[open] summary::after { transform: rotate(45deg); }
 .practice details p { padding: 0 2em 1.35em 0; max-width: 62ch; font-size: clamp(1rem,1.1vw,1.1rem); }
-.practice details a { text-decoration: underline; text-underline-offset: .18em; }
+.practice details a { white-space: nowrap; text-decoration: underline; text-underline-offset: .18em; }
 .practice details a:hover { color: var(--gold); }
 .practice summary:hover { text-decoration: underline; text-underline-offset: .24em; }
 .text-link { display: inline-flex; gap: .8em; align-items: center; font-weight: 600; font-size: 1rem; }
